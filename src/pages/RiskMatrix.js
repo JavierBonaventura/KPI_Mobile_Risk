@@ -2,7 +2,13 @@ import React, { useState, useMemo, useCallback } from "react";
 import BarChart from "./BarChart";
 import PipelineDetail from "./PipelineDetail";
 
-const RiskMatrix = ({ matrixData, riskAnalysis, riskMatrix, analysisLevel, ductoName  }) => {
+const RiskMatrix = ({
+  matrixData,
+  riskAnalysis,
+  riskMatrix,
+  analysisLevel,
+  ductoName,
+}) => {
   const [showPipelineDetail, setShowPipelineDetail] = useState(false);
   const [selectedCell, setSelectedCell] = useState(null);
 
@@ -56,7 +62,7 @@ const RiskMatrix = ({ matrixData, riskAnalysis, riskMatrix, analysisLevel, ducto
         onBack={handleToggleView}
         selectedCellFromMatrix={selectedCell}
         analysisLevel={analysisLevel}
-        ductoName={ductoName} 
+        ductoName={ductoName}
       />
     );
   }
@@ -66,61 +72,71 @@ const RiskMatrix = ({ matrixData, riskAnalysis, riskMatrix, analysisLevel, ducto
     <div className="mt-5">
       <h1 className="text-2xl font-bold">Matriz Riesgo</h1>
       <hr className="border-t border-gray-300 my-2" />
-      <table className="min-w-full border-collapse border border-gray-300">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="border border-gray-300 p-2">FoF/CoF</th>
-            {Object.keys(intervalsFoF).map((foFCategory) => (
-              <th key={foFCategory} className="border border-gray-300 p-2">
-                {foFCategory}
-                <br />
-                ({formatScientific(intervalsFoF[foFCategory][0])} -{" "}
-                {intervalsFoF[foFCategory][1] === Infinity
-                  ? "∞"
-                  : formatScientific(intervalsFoF[foFCategory][1])}
-                )
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {Object.keys(intervalsCof).map((coFCategory, rowIndex) => (
-            <tr key={rowIndex}>
-              <td className="border border-gray-300 p-2">
-                {coFCategory}
-                <br />
-                ({formatScientific(intervalsCof[coFCategory][0])} -{" "}
-                {intervalsCof[coFCategory][1] === Infinity
-                  ? "∞"
-                  : formatScientific(intervalsCof[coFCategory][1])}
-                )
-              </td>
-              {matrixData[rowIndex].map((cell, colIndex) => {
-                const cellClass = getCellClass(rowIndex, colIndex);
-                return (
-                  <td
-                    key={colIndex}
-                    className={`${cellClass} border border-gray-300 p-2 text-center text-white cursor-pointer`}
-                    onClick={() => handleToggleView({ row: rowIndex, col: colIndex, value: cell })}
-                  >
-                    {cell}
-                  </td>
-                );
-              })}
+      {/* Contenedor scrollable */}
+      <div className="overflow-x-auto">
+        <table className="min-w-full border-collapse border border-gray-300">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className="border border-gray-300 p-2">FoF/CoF</th>
+              {Object.keys(intervalsFoF).map((foFCategory) => (
+                <th key={foFCategory} className="border border-gray-300 p-2">
+                  {foFCategory}
+                  <br />({formatScientific(intervalsFoF[foFCategory][0])} -{" "}
+                  {intervalsFoF[foFCategory][1] === Infinity
+                    ? "∞"
+                    : formatScientific(intervalsFoF[foFCategory][1])}
+                  )
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="font-bold">
-            <td className="text-center">Total</td>
-            {columnSums.map((sum, index) => (
-              <td key={index} className="border border-gray-300 p-2 text-center">
-                {sum}
-              </td>
+          </thead>
+          <tbody>
+            {Object.keys(intervalsCof).map((coFCategory, rowIndex) => (
+              <tr key={rowIndex}>
+                <td className="border border-gray-300 p-2">
+                  {coFCategory}
+                  <br />({formatScientific(intervalsCof[coFCategory][0])} -{" "}
+                  {intervalsCof[coFCategory][1] === Infinity
+                    ? "∞"
+                    : formatScientific(intervalsCof[coFCategory][1])}
+                  )
+                </td>
+                {matrixData[rowIndex].map((cell, colIndex) => {
+                  const cellClass = getCellClass(rowIndex, colIndex);
+                  return (
+                    <td
+                      key={colIndex}
+                      className={`${cellClass} border border-gray-300 p-2 text-center text-white cursor-pointer`}
+                      onClick={() =>
+                        handleToggleView({
+                          row: rowIndex,
+                          col: colIndex,
+                          value: cell,
+                        })
+                      }
+                    >
+                      {cell}
+                    </td>
+                  );
+                })}
+              </tr>
             ))}
-          </tr>
-        </tfoot>
-      </table>
+          </tbody>
+          <tfoot>
+            <tr className="font-bold">
+              <td className="text-center">Total</td>
+              {columnSums.map((sum, index) => (
+                <td
+                  key={index}
+                  className="border border-gray-300 p-2 text-center"
+                >
+                  {sum}
+                </td>
+              ))}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
 
       {/* Leyenda */}
       <div className="mt-5">
@@ -149,12 +165,13 @@ const RiskMatrix = ({ matrixData, riskAnalysis, riskMatrix, analysisLevel, ducto
 
       {/* Botón para abrir el detalle del ducto */}
       <button
-  className="mt-5 px-4 py-2 bg-blue-500 text-white rounded"
-  onClick={handleToggleView}
->
-  {analysisLevel === "tramo" ? "Abrir detalle del Tramo" : "Abrir detalle del Ducto"}
-</button>
-
+        className="mt-5 px-4 py-2 bg-blue-500 text-white rounded"
+        onClick={handleToggleView}
+      >
+        {analysisLevel === "tramo"
+          ? "Abrir detalle del Tramo"
+          : "Abrir detalle del Ducto"}
+      </button>
     </div>
   );
 

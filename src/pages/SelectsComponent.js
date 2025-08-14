@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { fetchPipelinesByAssessment } from "../services/apiService";
+import { fetchPipelinesByAssessment } from "../services/apiService_mocked";
 import Swal from "sweetalert2";
 
 const SelectsComponent = ({

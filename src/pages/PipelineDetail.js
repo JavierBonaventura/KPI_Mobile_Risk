@@ -171,7 +171,7 @@ const PipelineDetail = ({
   return (
     <div className="pipeline-detail-container mt-5">
       <h2 className="text-2xl font-bold text-gray-500">
-    {analysisLevel === "tramo" ? "Tramo" : "Ducto"}:{" "}
+        {analysisLevel === "tramo" ? "Tramo" : "Ducto"}:{" "}
         <span className="text-black">
           {analysisLevel === "tramo" ? riskAnalysis[0]?.Name : ductoName}
         </span>
@@ -180,8 +180,8 @@ const PipelineDetail = ({
         Metraje total del {analysisLevel === "tramo" ? "tramo" : "ducto"}:{" "}
         {totalLength.toFixed(2)} metros
       </p>
-      <div className="flex mt-5">
-        <div className="flex flex-col w-[25%]">
+      <div className="flex flex-col md:flex-row mt-5">
+        <div className="flex flex-col w-full md:w-1/4 mb-4 md:mb-0">
           <button
             className="px-4 py-2 bg-blue-500 text-white rounded mb-2"
             onClick={onBack}
@@ -210,8 +210,13 @@ const PipelineDetail = ({
         </div>
 
         {/* Colocar el componente PipelineBrief a la derecha de los botones */}
-        <div className="ml-12">
-          <PipelineBrief riskAnalysis={riskAnalysis} ductoName={ductoName}  analysisLevel={analysisLevel}  totalLength={totalLength}/>
+        <div>
+          <PipelineBrief
+            riskAnalysis={riskAnalysis}
+            ductoName={ductoName}
+            analysisLevel={analysisLevel}
+            totalLength={totalLength}
+          />
         </div>
       </div>
       <svg

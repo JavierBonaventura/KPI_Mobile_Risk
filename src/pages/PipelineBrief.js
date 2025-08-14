@@ -18,7 +18,7 @@ const PipelineBrief = ({ riskAnalysis, ductoName, analysisLevel, totalLength }) 
   );
 
   return (
-    <div className="border p-4 rounded shadow-lg bg-white w-[500px]">
+<div className="border p-4 rounded shadow-lg bg-white w-full sm:w-[500px] overflow-x-auto">
       <h4 className="text-lg font-semibold text-gray-700 mb-2">
         Resumen del {analysisLevel === "ducto" ? "Ducto" : "Tramo"}
       </h4>

@@ -148,7 +148,11 @@ const MainPage = ({ currentPath }) => {
   const isLoading = loadingAssessments || loadingRiskAnalysis;
 
   return (
-    <div className="relative min-h-screen bg-gray-100">
+   <div
+  className="relative min-h-screen"
+  style={{ background: 'linear-gradient(to top, #265c4f, #16362e)' }}
+>
+      
       <main className="transition-all duration-300 p-5">
         <div className="max-w-full bg-white rounded-lg shadow-lg p-5">
           <header className="text-center mb-5">

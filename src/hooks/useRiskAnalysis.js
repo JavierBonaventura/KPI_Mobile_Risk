@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fetchRiskAnalysisByItemId, fetchTramosData } from '../services/apiService';
+import { fetchRiskAnalysisByItemId, fetchTramosData } from '../services/apiService_mocked';
 
 const useRiskAnalysis = () => {
   const [riskAnalysis, setRiskAnalysis] = useState(null);

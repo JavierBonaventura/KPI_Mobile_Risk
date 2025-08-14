@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchApprovedAssessments, fetchPipelinesByAssessment, fetchAllDucts } from '../services/apiService';
+import { fetchApprovedAssessments, fetchPipelinesByAssessment, fetchAllDucts } from '../services/apiService_mocked';
 
 const useAssessments = () => {
   const [approvedAssessments, setApprovedAssessments] = useState([]);
